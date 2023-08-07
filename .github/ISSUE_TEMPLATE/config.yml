@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📖 Documentation
+    url: https://docs.jacksoon0804.com/
+    about: Full documentation, guides, and reference. Check here before opening an issue.
+  - name: 💬 Discussions
+    url: https://github.com/jacksoon0804/ai-chat-assistant
+    about: Ask questions, share projects, or propose ideas that aren't full feature requests yet.
+  - name: 🔒 Security vulnerability
+    url: https://github.com/jacksoon0804/ai-chat-assistant
+    about: Report a security vulnerability privately. Do NOT open a public issue for security bugs.
