@@ -1,0 +1,211 @@
+site_name: SHIPIT Agent
+site_description: A clean, powerful Python agent library with tools, MCP, streaming events, reasoning capture, and runtime policies.
+site_url: https://docs.jacksoon0804.com/
+site_author: Rahul Raj
+
+repo_name: jacksoon0804/ai-chat-assistant
+repo_url: https://github.com/jacksoon0804/ai-chat-assistant
+edit_uri: edit/main/docs/
+
+copyright: Copyright &copy; 2026 SHIPIT Agent contributors
+
+theme:
+  name: material
+  language: en
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
+  custom_dir: docs/overrides
+  palette:
+    # Dark mode first — matches Anthropic docs aesthetic
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: black
+      accent: deep orange
+      toggle:
+        icon: material/weather-night
+        name: Switch to light mode
+    # Light mode — clean white header like Anthropic
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: white
+      accent: deep orange
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to dark mode
+  font:
+    text: Inter
+    code: JetBrains Mono
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - navigation.indexes
+    - navigation.footer
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+    - content.action.edit
+    - content.action.view
+  icon:
+    repo: fontawesome/brands/github
+    edit: material/pencil
+    view: material/eye
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.critic
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.tilde
+
+plugins:
+  - search:
+      lang: en
+  - git-revision-date-localized:
+      enable_creation_date: true
+      type: date
+      fallback_to_build_date: true
+  # Auto-generate OpenGraph preview cards for every page so links shared
+  # on Twitter/X, Slack, LinkedIn, and Discord render with a branded image
+  # showing the page title + site name. Requires the imaging extras:
+  #     pip install 'mkdocs-material[imaging]'
+  # plus Cairo system libraries (macOS: brew install cairo freetype libffi).
+  # The plugin auto-disables itself if dependencies are missing, so it
+  # never breaks the build.
+  - social:
+      cards: !ENV [MKDOCS_SOCIAL_CARDS, true]
+      cards_layout_options:
+        background_color: "#1a1a2e"
+        color: "#ffffff"
+        font_family: Inter
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/toc-toggle.js
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/jacksoon0804/ai-chat-assistant
+    - icon: fontawesome/brands/python
+      link: https://pypi.org/project/shipit-agent/
+
+not_in_nav: |
+  /guides/prebuilt-tools.md
+
+nav:
+  - Getting started:
+      - Overview: index.md
+      - Installation: getting-started/install.md
+      - Quick Start: getting-started/quickstart.md
+      - Environment Setup: getting-started/environment.md
+      - Changelog: changelog.md
+  - Agent:
+      - Overview: agent/index.md
+      - Examples: agent/examples.md
+      - Skills: guides/skills.md
+      - Streaming: agent/streaming.md
+      - With RAG: agent/with-rag.md
+      - With Tools: agent/with-tools.md
+      - Memory: agent/memory.md
+      - Sessions & Memory: agent/sessions.md
+  - Build with SHIPIT:
+      # Core concepts
+      - Streaming Events: guides/streaming.md
+      - Reasoning & Thinking: guides/reasoning.md
+      - Creating Custom Tools: guides/custom-tools.md
+      - Skills: guides/skills.md
+      - Tool Search: guides/tool-search.md
+      - MCP Integration: guides/mcp.md
+      - Sessions & Memory: guides/sessions.md
+      # Power features
+      - Parallel Execution: guides/parallel-execution.md
+      - Hooks & Middleware: guides/hooks.md
+      - Async Runtime: guides/async-runtime.md
+      - Context Management: guides/context-management.md
+      - Error Recovery: guides/error-recovery.md
+      - Re-Planning: guides/replanning.md
+      - Structured Output: guides/structured-output.md
+  - Composition:
+      - Parsers & Structured Output: guides/parsers-and-structured-output.md
+      - Pipelines & Teams: guides/pipelines-and-teams.md
+  - Deep Agents:
+      - Overview: deep-agents/index.md
+      - DeepAgent (create_deep_agent): deep-agents/deep-agent.md
+      - GoalAgent: deep-agents/goal-agent.md
+      - ReflectiveAgent: deep-agents/reflective-agent.md
+      - Supervisor & Workers: deep-agents/supervisor.md
+      - AdaptiveAgent: deep-agents/adaptive-agent.md
+      - PersistentAgent: deep-agents/persistent-agent.md
+      - Channels: deep-agents/channels.md
+      - Benchmarking: deep-agents/benchmarking.md
+      - All Examples: guides/deep-agents.md
+      - API Reference: reference/deep-agents-api.md
+  - Memory:
+      - Advanced Memory: guides/advanced-memory.md
+  - Super RAG:
+      - Overview: rag/index.md
+      - Standalone RAG: rag/standalone.md
+      - Files, Chunks & Sources: rag/files-and-chunks.md
+      - RAG + Agent: rag/with-agent.md
+      - RAG + Deep Agents: rag/with-deep-agents.md
+      - Adapters: rag/adapters.md
+      - API Reference: rag/api.md
+  - Reference:
+      - Architecture: reference/architecture.md
+      - Parameters Reference: reference/parameters.md
+      - Event Types: reference/events.md
+      - Model Adapters: reference/adapters.md
+      - Deep Agents API: reference/deep-agents-api.md
+      - Tools Manifest: reference/tools.md
+  - Tools:
+      - Catalog Overview: tools/index.md
+      - Core Tools: tools/core-tools.md
+      - Reasoning Helpers: tools/reasoning-helpers.md
+      - Code & Files: tools/code-and-files.md
+      - Bash: tools/bash.md
+      - Read File: tools/read-file.md
+      - Edit File: tools/edit-file.md
+      - Write File: tools/write-file.md
+      - Glob Files: tools/glob-files.md
+      - Grep Files: tools/grep-files.md
+      - Connectors: tools/connectors.md
+  - Resources:
+      - FAQ: faq.md
+      - Glossary: glossary.md
+      - Security: security.md
